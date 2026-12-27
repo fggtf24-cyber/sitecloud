@@ -461,6 +461,8 @@ const APPS = [
     desc: 'Сам нарезает исходники для видео: синхронизирует звук с микрофона, выкидывает неудачные дубли, паузы и вдохи и отдаёт готовый монтаж в XML для Premiere и DaVinci Resolve.',
     descEn: 'Cuts your raw footage for you: syncs the microphone with the camera, drops failed takes, pauses and breaths, and hands over a ready edit as XML for Premiere and DaVinci Resolve.',
     file: 'https://github.com/brlk33/Yaitserez/raw/main/Yaitserez-Setup.exe',
+    macFile: 'https://github.com/brlk33/Yaitserez/releases/download/macos-beta.1/Yaitserez-Apple-Silicon.zip',
+    macBeta: true,
     size: 'Около 2,5 ГБ',
     sizeEn: 'About 2.5 GB',
     repo: 'https://github.com/brlk33/Yaitserez',
@@ -1182,7 +1184,7 @@ const androidButton = (a, cls = 'btn') => android && a.id === 'yaytsa-cloud' ? '
 const iosButton = (cls = 'btn') => `<button type="button" class="${cls} ios-install">${T('Установить на iPhone')}</button>`;
 // Веб-версия программы на этом же сайте: только свой путь, без внешних ссылок
 const webButton = (a, cls = 'btn') => (/^[a-z-]+\/$/.test(a.webApp || '') ? `<a class="${cls} dl-web" href="${esc(a.webApp)}" target="_blank" rel="noopener">${T(webOnly(a) ? 'Открыть' : 'Открыть веб-версию')}</a>` : '');
-const macFileButton = (a, cls = 'btn') => safeUrl(a.macFile) ? `<a class="${cls} dl-mac-file" data-id="${esc(a.id)}" href="${safeUrl(a.macFile)}">${T('Скачать для Mac')}</a>` : '';
+const macFileButton = (a, cls = 'btn') => safeUrl(a.macFile) ? `<a class="${cls} dl-mac-file" data-id="${esc(a.id)}" href="${safeUrl(a.macFile)}">${a.macBeta ? (lang === 'en' ? 'Download for Mac (beta)' : 'Скачать для Mac (бета)') : T('Скачать для Mac')}</a>` : '';
 const macZipButton = (a, cls = 'btn') => a.id === 'yaytsa-timer' ? `<a class="${cls} dl-mac-zip" data-id="yaytsa-timer" href="${esc(a.macZip)}" download>${T('Скачать для Mac')}</a>` : '';
 const macButton = (a, cls = 'btn') => `<button type="button" class="${cls} dl-mac" data-id="${esc(a.id)}">${T('Скачать для Mac')}</button>`;
 const siteLink = a => (safeUrl(a.site) ? `<a class="link" href="${safeUrl(a.site)}" target="_blank" rel="noopener">${T('Сайт')}</a>` : '');
@@ -1404,8 +1406,9 @@ function renderApp(a) {
           ${T(webOnly(a) ? 'В браузере: телефон и компьютер' : 'Настольные ПК')}
         </div>
         <p class="app-desc">${esc(tr(a, 'desc'))}</p>
+        ${a.macBeta ? `<p class="app-desc">${lang === 'en' ? 'Mac beta: Apple Silicon and macOS 14 or newer. Unzip and move Yaitserez.app to Applications. On first run, it downloads about 6.1 GB of models. Not notarized by Apple; macOS may warn or block the first launch.' : 'Бета для Mac: Apple Silicon и macOS 14 или новее. Распакуйте архив и перенесите Yaitserez.app в «Программы». При первом запуске скачается около 6,1 ГБ моделей. Сборка без заверения Apple: macOS может показать предупреждение или заблокировать первый запуск.'}</p>` : ''}
         <ul class="app-meta">
-          <li>${webOnly(a) || isWindows || (isMac && (a.macInstall || a.macZip || a.macFile || a.webApp)) || (isLinux && a.linuxFile) || (isAndroid && a.androidFile) || (ios && isIOS) ? `${metaIcon('ok')}${T('Работает на этом устройстве')}` : `${metaIcon('warn')}${T(a.macInstall || a.macFile ? 'Только для Windows и Mac' : a.linuxFile ? 'Только для Windows и Linux' : a.androidFile ? 'Только для Windows и Android' : 'Только для Windows')}`}</li>
+          <li>${a.macBeta && isMac && !isIOS ? `${metaIcon('warn')}${lang === 'en' ? 'Apple Silicon only · macOS 14+ · Beta' : 'Только Apple Silicon · macOS 14+ · Бета'}` : webOnly(a) || isWindows || (isMac && (a.macInstall || a.macZip || a.macFile || a.webApp)) || (isLinux && a.linuxFile) || (isAndroid && a.androidFile) || (ios && isIOS) ? `${metaIcon('ok')}${T('Работает на этом устройстве')}` : `${metaIcon('warn')}${T(a.macInstall || a.macFile ? 'Только для Windows и Mac' : a.linuxFile ? 'Только для Windows и Linux' : a.androidFile ? 'Только для Windows и Android' : 'Только для Windows')}`}</li>
           ${size ? `<li>${metaIcon('down')}${T(a.portable ? '{size}, установка не нужна' : '{size} после установки', { size: esc(size) })}</li>` : ''}
           ${authorText(a) ? `<li>${metaIcon('at')}<span>${authorText(a)}</span></li>` : ''}
           ${a.community ? `<li>${metaIcon('warn')}${T('Программу добавил участник. Админ проверил заявку, но файл вы скачиваете на свой риск.')}</li>` : ''}
