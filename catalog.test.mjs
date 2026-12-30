@@ -57,14 +57,19 @@ test('Other sorts and sections preserve their previous order', () => {
   assert.deepEqual(cards('projects'), ['project']);
 });
 
-test('keyflip has separate Windows and macOS downloads with safe links', () => {
-  const app = new Function(seed + "\nreturn APPS.find(a => a.id === 'keyflip');")();
-  const helpers = ['safeUrl', 'download', 'macFileButton'].map(name =>
-    src.split('\n').find(line => line.startsWith('const ' + name + ' = '))).join('\n');
-  const buttons = new Function('a', 'const desktop = false, esc = s => s, T = s => s, nm = a => a.name;\n' +
-    helpers + '\nreturn [download(a), macFileButton(a)];');
-  const [win, mac] = buttons(app);
-  assert.match(win, /keyflip-setup\.exe"/);
-  assert.match(mac, /keyflip\.dmg"/);
-  assert.equal(buttons({...app, macFile: 'javascript:void(0)'})[1], '');
-});
+for (const [id, winFile, macFile] of [
+  ['keyflip', 'keyflip-setup.exe', 'keyflip.dmg'],
+  ['sfx-library', 'SFXLibrary-Setup.exe', 'SFXLibrary-2.0.4-mac-arm64.zip'],
+]) {
+  test(`${id} has separate Windows and macOS downloads with safe links`, () => {
+    const app = new Function('id', seed + '\nreturn APPS.find(a => a.id === id);')(id);
+    const helpers = ['safeUrl', 'download', 'macFileButton'].map(name =>
+      src.split('\n').find(line => line.startsWith('const ' + name + ' = '))).join('\n');
+    const buttons = new Function('a', 'const desktop = false, esc = s => s, T = s => s, nm = a => a.name;\n' +
+      helpers + '\nreturn [download(a), macFileButton(a)];');
+    const [win, mac] = buttons(app);
+    assert.ok(win.includes(`/${winFile}"`));
+    assert.ok(mac.includes(`/${macFile}"`));
+    assert.equal(buttons({...app, macFile: 'javascript:void(0)'})[1], '');
+  });
+}

@@ -463,6 +463,8 @@ const APPS = [
     file: 'https://github.com/brlk33/Yaitserez/raw/main/Yaitserez-Setup.exe',
     macFile: 'https://github.com/brlk33/Yaitserez/releases/download/macos-beta.1/Yaitserez-Apple-Silicon.zip',
     macBeta: true,
+    macRequirements: 'Только Apple Silicon · macOS 14+ · Бета',
+    macRequirementsEn: 'Apple Silicon only · macOS 14+ · Beta',
     size: 'Около 2,5 ГБ',
     sizeEn: 'About 2.5 GB',
     repo: 'https://github.com/brlk33/Yaitserez',
@@ -615,34 +617,39 @@ const APPS = [
     desc: 'Менеджер звуковых библиотек: быстрый поиск по вашим папкам со звуками, вейвформа и перетаскивание звука или его куска прямо в монтажку.',
     descEn: 'A sound library manager: fast search across your sound folders, a waveform view and drag-and-drop of a sound or a piece of it straight into your editor.',
     file: 'https://github.com/fggtf24-cyber/sfx-library/releases/latest/download/SFXLibrary-Setup.exe',
-    size: '116 МБ',
-    sizeEn: '116 MB',
+    macFile: 'https://github.com/fggtf24-cyber/sfx-library/releases/download/v2.0.4/SFXLibrary-2.0.4-mac-arm64.zip',
+    macRequirements: 'Только Apple Silicon (M1 и новее) · macOS 13+',
+    macRequirementsEn: 'Apple Silicon only (M1 or newer) · macOS 13+',
+    size: 'Около 6 МБ',
+    sizeEn: 'About 6 MB',
     repo: 'https://github.com/fggtf24-cyber/sfx-library',
     features: [
       'Добавляете папки со звуками, программа их индексирует. Повторный скан перечитывает только изменённые файлы',
       'Поиск по имени, описанию, категории и ключевым словам, в том числе из метаданных BWF/iXML и UCS',
       'Вейвформа: протяните мышью — выделится кусок, его тоже можно тащить',
-      'Перетаскивание в Premiere, Reaper, Pro Tools и другие программы. Окно сворачивается, чтобы было видно, куда бросать',
+      'Перетаскивание в Premiere, Reaper, Pro Tools и другие программы. На Mac скрытие окна при перетаскивании можно включить в настройках',
       'Редактор описания, категории и ключевых слов, в том числе для нескольких файлов сразу, с записью прямо в WAV',
       'Избранное, громкость, горячие клавиши: пробел, стрелки, Esc',
-      'Обновляется сама',
+      'На Windows и Mac обновления скачиваются в фоне и устанавливаются при закрытии программы',
     ],
     needs: [
-      'Windows 10 или 11, 64-бит',
-      'Права администратора не нужны',
+      'Windows 10 или 11, 64-бит. Права администратора не нужны',
+      'Mac с чипом Apple M1 или новее и macOS 13 или новее',
+      'На Mac распакуйте ZIP в Finder и перенесите SFX Library в «Программы». У сборки нет заверения Apple, поэтому macOS может заблокировать первый запуск',
     ],
     featuresEn: [
       'Add your sound folders and the app indexes them. Rescans only reread changed files',
       'Search by name, description, category and keywords, including BWF/iXML and UCS metadata',
       'Waveform: drag across it to select a piece, which you can drag out too',
-      'Drag into Premiere, Reaper, Pro Tools and other apps. The window minimizes so you can see where to drop',
+      'Drag into Premiere, Reaper, Pro Tools and other apps. On Mac, you can enable window hiding while dragging in Settings',
       'Edit description, category and keywords, for several files at once too, and write them into the WAV',
       'Favorites, volume, hotkeys: space, arrows, Esc',
-      'Updates itself',
+      'On Windows and Mac, updates download in the background and install when you quit the app',
     ],
     needsEn: [
-      'Windows 10 or 11, 64-bit',
-      'No administrator rights needed',
+      '64-bit Windows 10 or 11. No administrator rights needed',
+      'Mac with an Apple M1 chip or newer and macOS 13 or later',
+      'On Mac, unzip in Finder and move SFX Library to Applications. This build is not notarized by Apple, so macOS may block the first launch',
     ],
   },
   {
@@ -1384,6 +1391,7 @@ function renderApp(a) {
   const demo = media(a);
   const features = tr(a, 'features') || [];
   const needs = tr(a, 'needs') || [];
+  const macRequirements = isMac && !isIOS && tr(a, 'macRequirements');
   const size = tr(a, 'size');
   const isWindows = /Windows/.test(navigator.userAgent);
   // Яйца Cloud на iPhone ставится как сайт на экран «Домой»: кнопка с инструкцией (кроме уже установленного).
@@ -1408,7 +1416,7 @@ function renderApp(a) {
         <p class="app-desc">${esc(tr(a, 'desc'))}</p>
         ${a.macBeta ? `<p class="app-desc">${lang === 'en' ? 'Mac beta: Apple Silicon and macOS 14 or newer. Unzip and move Yaitserez.app to Applications. On first run, it downloads about 6.1 GB of models. Not notarized by Apple; macOS may warn or block the first launch.' : 'Бета для Mac: Apple Silicon и macOS 14 или новее. Распакуйте архив и перенесите Yaitserez.app в «Программы». При первом запуске скачается около 6,1 ГБ моделей. Сборка без заверения Apple: macOS может показать предупреждение или заблокировать первый запуск.'}</p>` : ''}
         <ul class="app-meta">
-          <li>${a.macBeta && isMac && !isIOS ? `${metaIcon('warn')}${lang === 'en' ? 'Apple Silicon only · macOS 14+ · Beta' : 'Только Apple Silicon · macOS 14+ · Бета'}` : webOnly(a) || isWindows || (isMac && (a.macInstall || a.macZip || a.macFile || a.webApp)) || (isLinux && a.linuxFile) || (isAndroid && a.androidFile) || (ios && isIOS) ? `${metaIcon('ok')}${T('Работает на этом устройстве')}` : `${metaIcon('warn')}${T(a.macInstall || a.macFile ? 'Только для Windows и Mac' : a.linuxFile ? 'Только для Windows и Linux' : a.androidFile ? 'Только для Windows и Android' : 'Только для Windows')}`}</li>
+          <li>${macRequirements ? `${metaIcon('warn')}${esc(macRequirements)}` : webOnly(a) || isWindows || (isMac && (a.macInstall || a.macZip || a.macFile || a.webApp)) || (isLinux && a.linuxFile) || (isAndroid && a.androidFile) || (ios && isIOS) ? `${metaIcon('ok')}${T('Работает на этом устройстве')}` : `${metaIcon('warn')}${T(a.macInstall || a.macFile ? 'Только для Windows и Mac' : a.linuxFile ? 'Только для Windows и Linux' : a.androidFile ? 'Только для Windows и Android' : 'Только для Windows')}`}</li>
           ${size ? `<li>${metaIcon('down')}${T(a.portable ? '{size}, установка не нужна' : '{size} после установки', { size: esc(size) })}</li>` : ''}
           ${authorText(a) ? `<li>${metaIcon('at')}<span>${authorText(a)}</span></li>` : ''}
           ${a.community ? `<li>${metaIcon('warn')}${T('Программу добавил участник. Админ проверил заявку, но файл вы скачиваете на свой риск.')}</li>` : ''}
