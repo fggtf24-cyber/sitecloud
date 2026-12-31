@@ -661,6 +661,11 @@ const APPS = [
     desc: 'Плагин шумоподавления голоса на нейросети для Premiere, DaVinci Resolve и Ableton: убирает клавиатуру, фон, гул сети и эхо комнаты.',
     descEn: 'A neural voice noise reduction plugin for Premiere, DaVinci Resolve and Ableton: removes keyboard clicks, background noise, mains hum and room echo.',
     file: 'https://github.com/fggtf24-cyber/clean-voice/releases/latest/download/CleanVoice-Setup.exe',
+    macFile: 'https://github.com/fggtf24-cyber/clean-voice/releases/latest/download/CleanVoice-macOS-arm64.pkg',
+    macRequirements: 'Только Apple Silicon (M1 и новее) · без Rosetta',
+    macRequirementsEn: 'Apple Silicon only (M1 or newer) · no Rosetta',
+    macSize: '49 МБ',
+    macSizeEn: '49 MB',
     size: '58 МБ',
     sizeEn: '58 MB',
     repo: 'https://github.com/fggtf24-cyber/clean-voice',
@@ -672,12 +677,14 @@ const APPS = [
       'Пресеты, в том числе Keyboard для голоса под клацанье клавиш',
       'Задержка сообщается программе, звук остаётся в синхроне с видео',
       'Форматы VST3 и CLAP, модель вшита в плагин',
-      'Обновляется сам: в окне плагина появляется кнопка обновления',
+      'Когда доступна новая версия, кнопка UPDATE TO в окне плагина скачивает установщик',
     ],
     needs: [
-      'Windows 10 или 11, 64-бит',
+      'Windows 10/11 (64-бит) или Mac с чипом Apple M1 либо новее',
       'Premiere Pro, DaVinci Resolve, Ableton Live или другая программа с VST3 или CLAP',
-      'Права администратора: плагин ставится в системную папку VST3',
+      'На Mac закройте редактор и откройте файл .pkg. Установщик без подписи Developer ID и заверения Apple, поэтому macOS может показать предупреждение',
+      'После установки на Mac запустите редактор без Rosetta и обновите список аудиоплагинов',
+      'Для установки VST3 и CLAP в системные папки нужны права администратора',
       'OBS не подойдёт: он понимает только VST2',
     ],
     featuresEn: [
@@ -688,12 +695,14 @@ const APPS = [
       'Presets, including Keyboard for speech over typing',
       'Latency is reported to the host, so audio stays in sync with video',
       'VST3 and CLAP formats, the model is built into the plugin',
-      'Updates itself: an update button appears in the plugin window',
+      'When an update is available, click UPDATE TO in the plugin window to download the installer',
     ],
     needsEn: [
-      'Windows 10 or 11, 64-bit',
+      '64-bit Windows 10 or 11, or a Mac with an Apple M1 chip or newer',
       'Premiere Pro, DaVinci Resolve, Ableton Live or another host with VST3 or CLAP',
-      'Administrator rights: the plugin installs into the system VST3 folder',
+      'On Mac, quit your editor and open the .pkg file. The installer has no Developer ID signature or Apple notarization, so macOS may display a warning',
+      'After installation, run your editor natively on Apple Silicon without Rosetta and rescan audio plugins',
+      'Administrator rights are required to install VST3 and CLAP plugins in system folders',
       'OBS will not work: it only supports VST2',
     ],
   },
@@ -1392,7 +1401,7 @@ function renderApp(a) {
   const features = tr(a, 'features') || [];
   const needs = tr(a, 'needs') || [];
   const macRequirements = isMac && !isIOS && tr(a, 'macRequirements');
-  const size = tr(a, 'size');
+  const size = (isMac && !isIOS && tr(a, 'macSize')) || tr(a, 'size');
   const isWindows = /Windows/.test(navigator.userAgent);
   // Яйца Cloud на iPhone ставится как сайт на экран «Домой»: кнопка с инструкцией (кроме уже установленного).
   const ios = a.id === 'yaytsa-cloud' && !host && !standalone;

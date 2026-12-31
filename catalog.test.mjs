@@ -60,6 +60,7 @@ test('Other sorts and sections preserve their previous order', () => {
 for (const [id, winFile, macFile] of [
   ['keyflip', 'keyflip-setup.exe', 'keyflip.dmg'],
   ['sfx-library', 'SFXLibrary-Setup.exe', 'SFXLibrary-2.0.4-mac-arm64.zip'],
+  ['clean-voice', 'CleanVoice-Setup.exe', 'CleanVoice-macOS-arm64.pkg'],
 ]) {
   test(`${id} has separate Windows and macOS downloads with safe links`, () => {
     const app = new Function('id', seed + '\nreturn APPS.find(a => a.id === id);')(id);
