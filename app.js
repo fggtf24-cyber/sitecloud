@@ -388,7 +388,7 @@ const APPS = [
     descEn: 'A pomodoro timer that tracks your work hours. Projects with deadlines, Steam-like time in your programs, an activity heatmap and a reminder on top of every window.',
     file: 'https://github.com/brlk33/Yaytsa-Timer/raw/main/YaytsaTimer-Setup.exe',
     androidFile: 'https://github.com/brlk33/Yaytsa-Timer/raw/main/YaytsaTimer.apk',
-    macZip: 'https://github.com/brlk33/Yaytsa-Timer/releases/latest/download/YaytsaTimer-macOS.zip',
+    macZip: 'https://github.com/brlk33/Yaytsa-Timer/releases/latest/download/YaytsaTimer-macOS.zip?v=4.3.2',
     size: '3 МБ',
     sizeEn: '3 MB',
     repo: 'https://github.com/brlk33/Yaytsa-Timer',
